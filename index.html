@@ -8,11 +8,16 @@
     <script type="module" src="./js/index.js"></script>
 </head>
 <body>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">
+        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+    </button>
+
     <div class="page">
         <header class="page-header">
-            <div>
+            <div class="page-header__brand">
                 <p class="page-header__eyebrow">Сервисный журнал</p>
                 <h1 class="page-title">Учет обслуживания автомобилей</h1>
+                <p class="page-header__subtitle">Контроль пробега и сроков замены деталей</p>
             </div>
         </header>
 
@@ -35,6 +40,11 @@
                 </div>
             </section>
         </main>
+
+        <footer class="page-footer">
+            <p>Учебный проект «Учет обслуживания автомобилей»</p>
+            <p class="page-footer__year">2026</p>
+        </footer>
 
         <dialog class="modal" id="car-dialog" aria-labelledby="car-dialog-title">
             <div class="modal__inner">

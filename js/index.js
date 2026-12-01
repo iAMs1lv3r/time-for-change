@@ -14,6 +14,7 @@ const partDialog = document.getElementById('part-dialog');
 const carForm = document.getElementById('car-form');
 const partForm = document.getElementById('part-form');
 const partError = document.getElementById('part-error');
+const themeToggle = document.getElementById('theme-toggle');
 
 const STATUS_LABELS = {
     ok: 'В норме',
@@ -264,5 +265,20 @@ partForm.addEventListener('submit', (event) => {
     partDialog.close();
 });
 
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const isDark = theme === 'dark';
+    themeToggle.querySelector('.theme-toggle__icon').textContent = isDark ? '☀' : '☾';
+    themeToggle.title = isDark ? 'Светлая тема' : 'Темная тема';
+    themeToggle.setAttribute('aria-label', themeToggle.title);
+}
+
+themeToggle.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', nextTheme);
+    applyTheme(nextTheme);
+});
+
+applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
 if (!storedCars) saveCars(cars);
 render();

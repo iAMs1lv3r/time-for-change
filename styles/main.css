@@ -1,4 +1,5 @@
 :root {
+    color-scheme: light;
     --bg: #f3f5f9;
     --surface: #ffffff;
     --surface-alt: #f8fafc;
@@ -14,8 +15,44 @@
     --danger-soft: #fff1f3;
     --ok: #2f9e5f;
     --warn: #d9822b;
-    --radius: 10px;
+    --ok-bg: #e8f5ec;
+    --ok-text: #1f7a45;
+    --warn-bg: #fff4de;
+    --warn-text: #9a5b00;
+    --danger-bg: #fdecee;
+    --danger-text: #b42334;
+    --progress-bg: #e6ebf2;
+    --active-bg: #fbfdff;
     --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.04);
+    --radius: 10px;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161b24;
+    --surface: #1e2632;
+    --surface-alt: #243041;
+    --border: #334155;
+    --border-strong: #475569;
+    --text: #e5edf5;
+    --text-muted: #b4c0cf;
+    --text-light: #93a4b8;
+    --accent: #5b93ff;
+    --accent-hover: #7aa7ff;
+    --accent-soft: #263a59;
+    --danger: #ff6b7a;
+    --danger-soft: #3a2329;
+    --ok: #4cc38a;
+    --warn: #f0b44c;
+    --ok-bg: #1f3a2d;
+    --ok-text: #7ddca8;
+    --warn-bg: #3b311f;
+    --warn-text: #ffd27a;
+    --danger-bg: #3b2328;
+    --danger-text: #ff9aa5;
+    --progress-bg: #36465c;
+    --active-bg: #24364f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 * {
@@ -68,6 +105,40 @@ input:focus-visible {
     font-size: clamp(1.6rem, 2.5vw, 2rem);
     font-weight: 600;
     color: var(--text);
+}
+
+.page-header__subtitle {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-alt);
+}
+
+.theme-toggle__icon {
+    font-size: 1.1rem;
+    line-height: 1;
 }
 
 .main-container {
@@ -136,7 +207,7 @@ input:focus-visible {
 
 .car-card--active {
     border-color: var(--accent);
-    background: #fbfdff;
+    background: var(--active-bg);
     box-shadow: inset 0 0 0 1px var(--accent);
 }
 
@@ -302,18 +373,18 @@ input:focus-visible {
 }
 
 .part-card__status--ok {
-    color: #1f7a45;
-    background: #e8f5ec;
+    color: var(--ok-text);
+    background: var(--ok-bg);
 }
 
 .part-card__status--warn {
-    color: #9a5b00;
-    background: #fff4de;
+    color: var(--warn-text);
+    background: var(--warn-bg);
 }
 
 .part-card__status--danger {
-    color: #b42334;
-    background: #fdecee;
+    color: var(--danger-text);
+    background: var(--danger-bg);
 }
 
 .part-card__progress {
@@ -322,12 +393,12 @@ input:focus-visible {
     border: none;
     border-radius: 999px;
     overflow: hidden;
-    background: #e6ebf2;
+    background: var(--progress-bg);
     appearance: none;
 }
 
 .part-card__progress::-webkit-progress-bar {
-    background: #e6ebf2;
+    background: var(--progress-bg);
     border-radius: 999px;
 }
 
@@ -389,7 +460,7 @@ input:focus-visible {
 }
 
 .part-card__delete:hover {
-    border-color: #e7a2ab;
+    border-color: var(--danger);
     color: var(--danger);
     background: var(--danger-soft);
 }
@@ -399,11 +470,25 @@ input:focus-visible {
     padding: 20px;
 }
 
+/* Footer */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 0.88rem;
+}
+
 /* Dialog */
 
 .modal {
     width: min(480px, calc(100vw - 24px));
     max-height: calc(100vh - 24px);
+    margin: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--surface);
@@ -506,5 +591,10 @@ input:focus-visible {
 
     .modal__inner {
         padding: 20px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+        gap: 4px;
     }
 }
