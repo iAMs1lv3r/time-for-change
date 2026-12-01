@@ -1,8 +1,8 @@
 :root {
     color-scheme: light;
     --bg: #f3f5f9;
-    --surface: rgba(255, 255, 255, 0.9);
-    --surface-alt: rgba(248, 250, 252, 0.88);
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-alt: rgba(248, 250, 252, 0.93);
     --border: #dbe3ee;
     --border-strong: #c5d1e2;
     --text: #1f2937;
@@ -30,8 +30,8 @@
 [data-theme="dark"] {
     color-scheme: dark;
     --bg: #161b24;
-    --surface: rgba(30, 38, 50, 0.88);
-    --surface-alt: rgba(36, 48, 65, 0.86);
+    --surface: rgba(30, 38, 50, 0.94);
+    --surface-alt: rgba(36, 48, 65, 0.92);
     --border: #334155;
     --border-strong: #475569;
     --text: #e5edf5;
@@ -56,7 +56,8 @@
 }
 
 [data-theme="dark"] body::before {
-    background: rgba(22, 27, 36, 0.55);
+    background: linear-gradient(rgba(22, 27, 36, 0.55), rgba(22, 27, 36, 0.55)),
+        url("../img/background.jpg") center / cover no-repeat;
 }
 
 * {
@@ -67,7 +68,7 @@
 
 body {
     min-height: 100vh;
-    background: url("../img/background.jpg") center / cover fixed no-repeat;
+    background: var(--bg);
     color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.45;
@@ -78,7 +79,8 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(243, 245, 249, 0.45);
+    background: linear-gradient(rgba(243, 245, 249, 0.45), rgba(243, 245, 249, 0.45)),
+        url("../img/background.jpg") center / cover no-repeat;
     pointer-events: none;
     z-index: 0;
 }
@@ -113,7 +115,6 @@ input:focus-visible {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    backdrop-filter: blur(4px);
 }
 
 .page-header__eyebrow {
@@ -177,7 +178,6 @@ input:focus-visible {
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
-    backdrop-filter: blur(4px);
 }
 
 .section__head {
@@ -509,7 +509,6 @@ input:focus-visible {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    backdrop-filter: blur(4px);
     color: var(--text-light);
     font-size: 0.88rem;
 }
@@ -535,7 +534,6 @@ input:focus-visible {
     color: var(--text);
     box-shadow: 0 20px 48px rgba(16, 24, 40, 0.18);
     overflow: auto;
-    backdrop-filter: blur(4px);
 }
 
 .modal::backdrop {

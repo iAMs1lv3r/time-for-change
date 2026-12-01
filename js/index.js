@@ -220,8 +220,14 @@ document.querySelectorAll('[data-close]').forEach((button) => {
 });
 
 [carDialog, partDialog].forEach((dialog) => {
+    let mouseDownOnBackdrop = false;
+
+    dialog.addEventListener('mousedown', (event) => {
+        mouseDownOnBackdrop = event.target === dialog;
+    });
+
     dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) dialog.close();
+        if (mouseDownOnBackdrop && event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
         dialog.querySelector('form').reset();
