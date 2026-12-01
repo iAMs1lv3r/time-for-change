@@ -8,8 +8,8 @@ export default class Car {
         this.brand = brand ?? '';
         this.model = model ?? '';
         this.name = name ?? '';
-        this.mileage = Math.max(0, Number(mileage) || 0);
-        this.parts = parts.map((part) => (part instanceof Part ? part : new Part(part)));
+        this.mileage = Number(mileage) || 0;
+        this.parts = parts.map((part) => new Part(part));
     }
 
     get fullModel() {
@@ -25,6 +25,6 @@ export default class Car {
     }
 
     updateMileage(mileage) {
-        this.mileage = Math.max(0, Number(mileage) || 0);
+        this.mileage = Number(mileage) || 0;
     }
 }

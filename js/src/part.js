@@ -6,17 +6,15 @@ export default class Part {
     constructor({ id, name, mileageLimit, timeLimit, replacedAtMileage, replacedAtDate } = {}) {
         this.id = id ?? createId();
         this.name = name ?? 'Новая деталь';
-        this.mileageLimit = Math.max(0, Number(mileageLimit) || 0);
-        this.timeLimit = Math.max(0, Number(timeLimit) || 0);
-        this.replacedAtMileage = Math.max(0, Number(replacedAtMileage) || 0);
+        this.mileageLimit = Number(mileageLimit) || 0;
+        this.timeLimit = Number(timeLimit) || 0;
+        this.replacedAtMileage = Number(replacedAtMileage) || 0;
         this.replacedAtDate = replacedAtDate || new Date().toISOString().slice(0, 10);
     }
 
     getStatus(carMileage) {
-        const usedKm = Math.max(0, Number(carMileage) - this.replacedAtMileage);
-        const replacedAt = new Date(this.replacedAtDate);
-        const elapsed = Number.isFinite(replacedAt.getTime()) ? Date.now() - replacedAt.getTime() : 0;
-        const usedMonths = Math.max(0, elapsed / MONTH_IN_MS);
+        const usedKm = carMileage - this.replacedAtMileage;
+        const usedMonths = (Date.now() - new Date(this.replacedAtDate).getTime()) / MONTH_IN_MS;
 
         let mileageLeft = null;
         let monthsLeft = null;
@@ -32,14 +30,14 @@ export default class Part {
             health = Math.min(health, (monthsLeft / this.timeLimit) * 100);
         }
 
-        health = Math.round(Math.max(0, health));
+        health = Math.round(health);
         const level = health >= 50 ? 'ok' : health >= 20 ? 'warn' : 'danger';
 
         return { health, level, mileageLeft, monthsLeft };
     }
 
     replace(carMileage) {
-        this.replacedAtMileage = Math.max(0, Number(carMileage) || 0);
+        this.replacedAtMileage = Number(carMileage) || 0;
         this.replacedAtDate = new Date().toISOString().slice(0, 10);
     }
 }

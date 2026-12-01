@@ -15,46 +15,34 @@ const carForm = document.getElementById('car-form');
 const partForm = document.getElementById('part-form');
 const partError = document.getElementById('part-error');
 
-const LEVEL_LABELS = {
+const STATUS_LABELS = {
     ok: 'В норме',
     warn: 'Скоро замена',
     danger: 'Требуется замена',
 };
 
 const storedCars = loadCars();
-let cars = storedCars ?? starterCars();
+let cars = storedCars ?? createStarterCars();
 let selectedId = cars[0]?.id ?? null;
 
-function starterCars() {
+function createStarterCars() {
     const monthsAgo = (months) => {
         const date = new Date();
         date.setMonth(date.getMonth() - months);
         return date.toISOString().slice(0, 10);
     };
 
-    const part = (name, mileageLimit, timeLimit, usedKm, usedMonths) => new Part({
-        name,
-        mileageLimit,
-        timeLimit,
-        replacedAtMileage: 124500 - usedKm,
-        replacedAtDate: monthsAgo(usedMonths),
-    });
-
     return [new Car({
-        id: '1',
-        govId: 'A777AA 777',
+        govId: 'А777АА 777',
         brand: 'Renault',
         model: 'Logan',
-        name: 'Ласточка',
+        name: 'Личный автомобиль',
         mileage: 124500,
         parts: [
-            part('Масло в ДВС (5W-40)', 10000, 12, 2000, 6),
-            part('Масляный фильтр', 10000, 12, 2000, 6),
-            part('Воздушный фильтр', 30000, 24, 15000, 12),
-            part('Салонный фильтр', 20000, 12, 17000, 11),
-            part('Передние тормозные колодки', 40000, 24, 20000, 18),
-            part('Комплект ГРМ и помпа', 100000, 60, 60000, 36),
-            part('Свечи зажигания', 40000, 24, 30000, 12),
+            new Part({ name: 'Масло двигателя', mileageLimit: 10000, timeLimit: 12, replacedAtMileage: 122500, replacedAtDate: monthsAgo(6) }),
+            new Part({ name: 'Масляный фильтр', mileageLimit: 10000, timeLimit: 12, replacedAtMileage: 122500, replacedAtDate: monthsAgo(6) }),
+            new Part({ name: 'Воздушный фильтр', mileageLimit: 30000, timeLimit: 24, replacedAtMileage: 109500, replacedAtDate: monthsAgo(12) }),
+            new Part({ name: 'Тормозные колодки', mileageLimit: 40000, timeLimit: 24, replacedAtMileage: 104500, replacedAtDate: monthsAgo(18) }),
         ],
     })];
 }
@@ -63,14 +51,14 @@ function getSelectedCar() {
     return cars.find((car) => car.id === selectedId) ?? null;
 }
 
-function element(tag, className, text) {
+function createElement(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
 }
 
-function commit() {
+function saveAndRender() {
     saveCars(cars);
     render();
 }
@@ -83,41 +71,37 @@ function render() {
 function renderCars() {
     carList.querySelectorAll('.car-card, .empty-state').forEach((node) => node.remove());
 
-    if (!cars.length) {
-        carList.insertBefore(element('p', 'empty-state', 'У Вас еще нет автомобилей — добавьте первый'), addCarBtn);
+    if (cars.length === 0) {
+        carList.insertBefore(createElement('p', 'empty-state', 'Автомобили пока не добавлены.'), addCarBtn);
         return;
     }
 
     cars.forEach((car) => {
-        const card = element('article', 'car-card');
+        const card = createElement('article', 'car-card');
         card.dataset.id = car.id;
         if (car.id === selectedId) card.classList.add('car-card--active');
 
-        const info = element('div', 'car-card__info');
-        info.append(element('span', 'car-card__gov-id', car.govId || '—'));
-        info.append(element('h2', 'car-card__model', car.fullModel));
+        const info = createElement('div', 'car-card__info');
+        info.append(createElement('span', 'car-card__gov-id', car.govId || 'Без номера'));
+        info.append(createElement('h3', 'car-card__model', car.fullModel || 'Автомобиль'));
+        if (car.name) info.append(createElement('p', 'car-card__name', car.name));
 
-        if (car.name) info.append(element('p', 'car-card__name', car.name));
+        const mileage = createElement('label', 'car-card__mileage');
+        mileage.append(createElement('span', 'car-card__mileage-label', 'Текущий пробег'));
 
-        const mileageLabel = element('label', 'car-card__mileage');
-        mileageLabel.append(element('span', 'car-card__mileage-label', 'Пробег'));
-
-        const mileageField = element('span', 'car-card__mileage-field');
-        const mileageInput = element('input', 'car-card__mileage-input');
+        const mileageField = createElement('div', 'car-card__mileage-field');
+        const mileageInput = createElement('input', 'car-card__mileage-input');
         mileageInput.type = 'number';
         mileageInput.min = '0';
-        mileageInput.step = '1';
-        mileageInput.value = String(car.mileage);
-        mileageField.append(mileageInput, element('span', 'car-card__mileage-unit', 'км'));
-        mileageLabel.append(mileageField);
-        info.append(mileageLabel);
+        mileageInput.value = car.mileage;
+        mileageField.append(mileageInput, createElement('span', 'car-card__mileage-unit', 'км'));
+        mileage.append(mileageField);
 
-        const deleteBtn = element('button', 'car-card__delete', '×');
+        const deleteBtn = createElement('button', 'car-card__delete', '×');
         deleteBtn.type = 'button';
         deleteBtn.title = 'Удалить автомобиль';
-        deleteBtn.setAttribute('aria-label', 'Удалить автомобиль');
 
-        card.append(element('div', 'car-card__image-placeholder'), info, deleteBtn);
+        card.append(info, mileage, deleteBtn);
         carList.insertBefore(card, addCarBtn);
     });
 }
@@ -126,60 +110,58 @@ function renderParts() {
     partsGrid.querySelectorAll('.part-card, .empty-state').forEach((node) => node.remove());
 
     const car = getSelectedCar();
-    partsTitle.textContent = car ? `Запчасти · ${car.fullModel}` : 'Запчасти';
+    partsTitle.textContent = car ? `Запчасти — ${car.fullModel || 'Автомобиль'}` : 'Запчасти';
 
     if (!car) {
-        partsGrid.insertBefore(element('p', 'empty-state', 'Добавьте автомобиль, чтобы вести список деталей'), addPartBtn);
+        partsGrid.insertBefore(createElement('p', 'empty-state', 'Выберите или добавьте автомобиль.'), addPartBtn);
         return;
     }
 
-    if (!car.parts.length) {
-        partsGrid.insertBefore(element('p', 'empty-state', 'Для этого автомобиля пока нет деталей'), addPartBtn);
+    if (car.parts.length === 0) {
+        partsGrid.insertBefore(createElement('p', 'empty-state', 'Для выбранного автомобиля детали не добавлены.'), addPartBtn);
         return;
     }
 
     car.parts.forEach((part) => {
         const status = part.getStatus(car.mileage);
-        const card = element('article', 'part-card');
+        const card = createElement('article', 'part-card');
         card.dataset.id = part.id;
 
-        const indicator = element('span', `part-card__indicator part-card__indicator--${status.level}`);
-        indicator.title = LEVEL_LABELS[status.level];
-        indicator.setAttribute('aria-label', `Состояние: ${LEVEL_LABELS[status.level]}`);
+        const header = createElement('div', 'part-card__header');
+        header.append(
+            createElement('h3', 'part-card__name', part.name),
+            createElement('span', `part-card__status part-card__status--${status.level}`, STATUS_LABELS[status.level]),
+        );
 
-        const progress = element('progress', `part-card__progress part-card__progress--${status.level}`);
+        const progress = createElement('progress', `part-card__progress part-card__progress--${status.level}`);
         progress.max = 100;
         progress.value = status.health;
 
-        const metrics = element('dl', 'part-card__metrics');
+        const metrics = createElement('dl', 'part-card__metrics');
         metrics.append(
-            metric('Пробег', status.mileageLeft === null ? '—' : `${formatNumber(status.mileageLeft)} км`),
-            metric('Время', status.monthsLeft === null ? '—' : `${formatNumber(status.monthsLeft)} мес.`),
+            createMetric('Остаток по пробегу', status.mileageLeft === null ? '—' : `${formatNumber(status.mileageLeft)} км`),
+            createMetric('Остаток по времени', status.monthsLeft === null ? '—' : `${formatNumber(status.monthsLeft)} мес.`),
         );
 
-        const replaceBtn = element('button', 'part-card__replace', 'Заменить');
+        const actions = createElement('div', 'part-card__actions');
+        const replaceBtn = createElement('button', 'part-card__replace', 'Отметить замену');
         replaceBtn.type = 'button';
         replaceBtn.dataset.action = 'replace';
-        replaceBtn.title = 'Отметить замену';
 
-        const deleteBtn = element('button', 'part-card__delete', '×');
+        const deleteBtn = createElement('button', 'part-card__delete', 'Удалить');
         deleteBtn.type = 'button';
         deleteBtn.dataset.action = 'delete';
-        deleteBtn.title = 'Удалить деталь';
-        deleteBtn.setAttribute('aria-label', 'Удалить деталь');
 
-        const actions = element('div', 'part-card__actions');
         actions.append(replaceBtn, deleteBtn);
-
-        card.append(indicator, element('h3', 'part-card__name', part.name), progress, metrics, actions);
+        card.append(header, progress, metrics, actions);
         partsGrid.insertBefore(card, addPartBtn);
     });
 }
 
-function metric(label, value) {
-    const wrapper = element('div', 'part-card__metric');
-    wrapper.append(element('dt', '', label), element('dd', '', value));
-    return wrapper;
+function createMetric(label, value) {
+    const item = createElement('div', 'part-card__metric');
+    item.append(createElement('dt', '', label), createElement('dd', '', value));
+    return item;
 }
 
 carList.addEventListener('click', (event) => {
@@ -188,46 +170,48 @@ carList.addEventListener('click', (event) => {
 
     if (event.target.closest('.car-card__delete')) {
         const car = cars.find((item) => item.id === card.dataset.id);
-        if (!car || !confirm(`Удалить ${car.fullModel}?`)) return;
-
+        if (!car) return;
+        if (!confirm(`Удалить автомобиль "${car.fullModel}"?`)) return;
         cars = cars.filter((item) => item.id !== car.id);
         if (selectedId === car.id) selectedId = cars[0]?.id ?? null;
-        commit();
+        saveAndRender();
         return;
     }
 
-    if (event.target.closest('input')) return;
+    if (event.target.closest('.car-card__mileage-input')) return;
     selectedId = card.dataset.id;
     render();
 });
 
 carList.addEventListener('change', (event) => {
-    if (!event.target.matches('.car-card__mileage-input')) return;
-
-    const car = cars.find((item) => item.id === event.target.closest('.car-card')?.dataset.id);
+    if (!event.target.classList.contains('car-card__mileage-input')) return;
+    const card = event.target.closest('.car-card');
+    const car = cars.find((item) => item.id === card.dataset.id);
     if (!car) return;
-
     car.updateMileage(event.target.value);
-    event.target.value = String(car.mileage);
-    commit();
+    event.target.value = car.mileage;
+    saveAndRender();
 });
 
 partsGrid.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+
     const card = event.target.closest('.part-card');
-    if (!card) return;
+    const car = getSelectedCar();
+    const part = car?.parts.find((item) => item.id === card.dataset.id);
+    if (!part) return;
 
-    const action = event.target.closest('button')?.dataset.action;
-    const part = getSelectedCar()?.parts.find((item) => item.id === card.dataset.id);
-    if (!action || !part) return;
-
-    if (action === 'replace') {
-        part.replace(getSelectedCar().mileage);
-    } else if (action === 'delete') {
-        if (!confirm(`Удалить «${part.name}»?`)) return;
-        getSelectedCar().removePart(part.id);
+    if (button.dataset.action === 'replace') {
+        part.replace(car.mileage);
     }
 
-    commit();
+    if (button.dataset.action === 'delete') {
+        if (!confirm(`Удалить деталь "${part.name}"?`)) return;
+        car.removePart(part.id);
+    }
+
+    saveAndRender();
 });
 
 document.querySelectorAll('[data-close]').forEach((button) => {
@@ -238,22 +222,19 @@ document.querySelectorAll('[data-close]').forEach((button) => {
     dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
     });
-    dialog.addEventListener('close', () => dialog.querySelector('form').reset());
+    dialog.addEventListener('close', () => {
+        dialog.querySelector('form').reset();
+        partError.hidden = true;
+    });
 });
 
-partDialog.addEventListener('close', () => {
-    partError.hidden = true;
+addCarBtn.addEventListener('click', () => {
+    carDialog.showModal();
 });
-
-addCarBtn.addEventListener('click', () => carDialog.showModal());
 
 addPartBtn.addEventListener('click', () => {
     const car = getSelectedCar();
-    if (!car) {
-        alert('Сначала добавьте автомобиль');
-        return;
-    }
-
+    if (!car) return;
     partForm.elements.replacedAtMileage.value = car.mileage;
     partForm.elements.replacedAtDate.value = new Date().toISOString().slice(0, 10);
     partDialog.showModal();
@@ -261,10 +242,11 @@ addPartBtn.addEventListener('click', () => {
 
 carForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const car = new Car(Object.fromEntries(new FormData(carForm)));
+    const data = Object.fromEntries(new FormData(carForm));
+    const car = new Car(data);
     cars.push(car);
     selectedId = car.id;
-    commit();
+    saveAndRender();
     carDialog.close();
 });
 
@@ -278,7 +260,7 @@ partForm.addEventListener('submit', (event) => {
     }
 
     getSelectedCar().addPart(new Part(data));
-    commit();
+    saveAndRender();
     partDialog.close();
 });
 

@@ -1,18 +1,21 @@
 :root {
-    --bg-main: #1a1b26;
-    --bg-surface: #24283b;
-    --bg-surface-hover: #2b3047;
-    --bg-muted: #16161e;
-    --border: #414868;
-    --text-main: #c0caf5;
-    --text-muted: #a9b1d6;
-    --text-dim: #7982a9;
-    --accent: #7aa2f7;
-    --accent-soft: #7dcfff;
-    --ok: #9ece6a;
-    --warn: #e0af68;
-    --danger: #f7768e;
-    --radius: 12px;
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #dbe3ee;
+    --border-strong: #c5d1e2;
+    --text: #1f2937;
+    --text-muted: #5f6f85;
+    --text-light: #7b8798;
+    --accent: #2f6fed;
+    --accent-hover: #255dcc;
+    --accent-soft: #e8f0ff;
+    --danger: #dc4c5c;
+    --danger-soft: #fff1f3;
+    --ok: #2f9e5f;
+    --warn: #d9822b;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.04);
 }
 
 * {
@@ -23,42 +26,14 @@
 
 body {
     min-height: 100vh;
-    padding: 32px 16px;
-    background: var(--bg-main);
-    color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.45;
 }
 
-.page-header,
-.main-container {
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-}
-
-.page-header {
-    margin-bottom: 24px;
-}
-
-.page-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--accent);
-}
-
-.main-container {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-}
-
-.empty-state {
-    color: var(--text-dim);
-    font-size: 0.95rem;
-}
-
-button {
+button,
+input {
     font: inherit;
 }
 
@@ -68,87 +43,147 @@ input:focus-visible {
     outline-offset: 2px;
 }
 
+.page {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 40px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-header__eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.page-title {
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    font-weight: 600;
+    color: var(--text);
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.section__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
 /* Cars */
 
 .car-list {
-    display: flex;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 16px;
-    overflow-x: auto;
-    padding: 8px 4px 16px;
-    margin: -8px -4px 0;
 }
 
 .car-card {
     position: relative;
-    flex: 0 0 340px;
-    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    background: var(--surface-alt);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
+    border-radius: 8px;
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .car-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    background: var(--bg-surface-hover);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    border-color: var(--border-strong);
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
 }
 
 .car-card--active {
     border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent);
-}
-
-.car-card__image-placeholder {
-    height: 160px;
-    background: linear-gradient(135deg, #1f2335, #2a2f45);
-    border-bottom: 1px solid var(--border);
+    background: #fbfdff;
+    box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .car-card__info {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 16px;
+    gap: 4px;
+    padding-right: 28px;
 }
 
 .car-card__gov-id {
+    display: inline-block;
     align-self: flex-start;
     padding: 2px 8px;
     border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg-muted);
-    color: var(--accent-soft);
-    font-size: 0.85rem;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.8rem;
     font-weight: 600;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.02em;
 }
 
 .car-card__model {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 600;
-    color: var(--text-main);
+    color: var(--text);
+    margin-top: 4px;
 }
 
 .car-card__name {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
 }
 
 .car-card__mileage {
-    margin-top: 8px;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    margin-top: 2px;
 }
 
 .car-card__mileage-label,
 .field__label {
-    font-size: 0.85rem;
-    color: var(--text-dim);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
 }
 
 .car-card__mileage-field {
@@ -161,121 +196,125 @@ input:focus-visible {
 .field__input {
     width: 100%;
     padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg-muted);
-    color: var(--text-main);
-    font: inherit;
-    font-size: 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
 }
 
 .car-card__mileage-input:focus,
 .field__input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(122, 162, 247, 0.2);
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.12);
 }
 
 .car-card__mileage-unit {
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
 }
 
 .car-card__delete {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 12px;
+    right: 12px;
     width: 28px;
     height: 28px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: rgba(22, 22, 30, 0.8);
-    color: var(--text-muted);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-light);
     font-size: 1.2rem;
     line-height: 1;
     cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.car-card:hover .car-card__delete,
-.car-card__delete:focus-visible {
-    opacity: 1;
 }
 
 .car-card__delete:hover {
+    background: var(--danger-soft);
     color: var(--danger);
-    border-color: var(--danger);
+}
+
+.car-add-btn,
+.part-add-btn {
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.car-add-btn:hover,
+.part-add-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
 }
 
 .car-add-btn {
-    flex: 0 0 72px;
-    width: 72px;
-    height: 72px;
-    align-self: center;
-    border: 1px dashed var(--border);
-    border-radius: 50%;
-    background: var(--bg-surface);
-    color: var(--text-muted);
-    font-size: 2rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-}
-
-.car-add-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--bg-surface-hover);
+    min-height: 140px;
+    padding: 20px;
 }
 
 /* Parts */
 
-.parts__title {
-    margin-bottom: 16px;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--text-muted);
-}
-
 .parts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 16px;
 }
 
 .part-card {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding: 16px;
-    background: var(--bg-surface);
+    background: var(--surface-alt);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    border-radius: 8px;
 }
 
-.part-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    background: var(--bg-surface-hover);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+.part-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.part-card__indicator {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+.part-card__name {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
 }
 
-.part-card__indicator--ok { background: var(--ok); }
-.part-card__indicator--warn { background: var(--warn); }
-.part-card__indicator--danger { background: var(--danger); }
+.part-card__status {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.part-card__status--ok {
+    color: #1f7a45;
+    background: #e8f5ec;
+}
+
+.part-card__status--warn {
+    color: #9a5b00;
+    background: #fff4de;
+}
+
+.part-card__status--danger {
+    color: #b42334;
+    background: #fdecee;
+}
 
 .part-card__progress {
     width: 100%;
@@ -283,33 +322,24 @@ input:focus-visible {
     border: none;
     border-radius: 999px;
     overflow: hidden;
-    background: var(--bg-muted);
+    background: #e6ebf2;
     appearance: none;
 }
 
 .part-card__progress::-webkit-progress-bar {
-    background: var(--bg-muted);
+    background: #e6ebf2;
     border-radius: 999px;
 }
 
 .part-card__progress--ok { color: var(--ok); }
 .part-card__progress--warn { color: var(--warn); }
 .part-card__progress--danger { color: var(--danger); }
-
 .part-card__progress--ok::-webkit-progress-value { background: var(--ok); }
 .part-card__progress--warn::-webkit-progress-value { background: var(--warn); }
 .part-card__progress--danger::-webkit-progress-value { background: var(--danger); }
-
 .part-card__progress--ok::-moz-progress-bar { background: var(--ok); }
 .part-card__progress--warn::-moz-progress-bar { background: var(--warn); }
 .part-card__progress--danger::-moz-progress-bar { background: var(--danger); }
-
-.part-card__name {
-    padding-right: 20px;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-main);
-}
 
 .part-card__metrics {
     display: grid;
@@ -317,101 +347,73 @@ input:focus-visible {
     gap: 12px;
 }
 
-.part-card__metric {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
 .part-card__metric dt {
-    font-size: 0.8rem;
-    color: var(--text-dim);
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-bottom: 2px;
 }
 
 .part-card__metric dd {
-    font-size: 0.98rem;
+    font-size: 0.92rem;
     font-weight: 500;
-    color: var(--text-muted);
+    color: var(--text);
 }
 
 .part-card__actions {
     display: flex;
-    align-items: center;
     gap: 8px;
     margin-top: auto;
+    padding-top: 4px;
+}
+
+.part-card__replace,
+.part-card__delete {
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
 }
 
 .part-card__replace {
     flex: 1;
-    padding: 6px 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg-muted);
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .part-card__replace:hover {
     border-color: var(--accent);
     color: var(--accent);
-}
-
-.part-card__delete {
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg-muted);
-    color: var(--text-dim);
-    font-size: 1.2rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    background: var(--accent-soft);
 }
 
 .part-card__delete:hover {
-    border-color: var(--danger);
+    border-color: #e7a2ab;
     color: var(--danger);
+    background: var(--danger-soft);
 }
 
 .part-add-btn {
-    min-height: 160px;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-surface);
-    color: var(--text-muted);
-    font-size: 2.5rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.part-add-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--bg-surface-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    min-height: 180px;
+    padding: 20px;
 }
 
 /* Dialog */
 
 .modal {
-    width: min(440px, calc(100vw - 32px));
-    max-height: calc(100vh - 32px);
-    padding: 0;
+    width: min(480px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-surface);
-    color: var(--text-main);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 20px 48px rgba(16, 24, 40, 0.18);
     overflow: auto;
 }
 
 .modal::backdrop {
-    background: rgba(10, 11, 17, 0.75);
+    background: rgba(15, 23, 42, 0.35);
 }
 
 .modal__inner {
@@ -419,10 +421,10 @@ input:focus-visible {
 }
 
 .modal__title {
-    margin-bottom: 20px;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--text);
+    margin-bottom: 20px;
 }
 
 .modal__form {
@@ -434,7 +436,7 @@ input:focus-visible {
 .modal__fields {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
 .field {
@@ -444,69 +446,65 @@ input:focus-visible {
 }
 
 .modal__error {
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--danger-soft);
     color: var(--danger);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 }
 
 .modal__actions {
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
+    gap: 10px;
+    padding-top: 4px;
 }
 
 .btn {
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
     cursor: pointer;
 }
 
 .btn--ghost {
-    border: 1px solid var(--border);
-    background: transparent;
+    background: var(--surface);
+    border-color: var(--border-strong);
     color: var(--text-muted);
 }
 
 .btn--ghost:hover {
-    color: var(--text-main);
-    border-color: var(--text-dim);
+    background: var(--surface-alt);
+    color: var(--text);
 }
 
 .btn--primary {
-    border: 1px solid var(--accent);
     background: var(--accent);
-    color: var(--bg-main);
+    color: #fff;
 }
 
 .btn--primary:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent-soft);
+    background: var(--accent-hover);
 }
 
-@media (hover: none) {
-    .car-card__delete {
-        opacity: 1;
-    }
-}
-
-@media (max-width: 640px) {
-    body {
-        padding: 20px 12px;
+@media (max-width: 720px) {
+    .page {
+        width: min(100% - 20px, 1120px);
+        padding: 20px 0 28px;
     }
 
-    .page-title {
-        font-size: 1.6rem;
+    .section {
+        padding: 16px;
     }
 
-    .car-card {
-        flex-basis: 300px;
-    }
-
+    .car-list,
     .parts-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        grid-template-columns: 1fr;
     }
 
     .modal__inner {
-        padding: 18px;
+        padding: 20px;
     }
 }
