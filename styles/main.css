@@ -1,8 +1,8 @@
 :root {
     color-scheme: light;
     --bg: #f3f5f9;
-    --surface: #ffffff;
-    --surface-alt: #f8fafc;
+    --surface: rgba(255, 255, 255, 0.9);
+    --surface-alt: rgba(248, 250, 252, 0.88);
     --border: #dbe3ee;
     --border-strong: #c5d1e2;
     --text: #1f2937;
@@ -10,19 +10,19 @@
     --text-light: #7b8798;
     --accent: #2f6fed;
     --accent-hover: #255dcc;
-    --accent-soft: #e8f0ff;
+    --accent-soft: rgba(232, 240, 255, 0.9);
     --danger: #dc4c5c;
-    --danger-soft: #fff1f3;
+    --danger-soft: rgba(255, 241, 243, 0.9);
     --ok: #2f9e5f;
     --warn: #d9822b;
-    --ok-bg: #e8f5ec;
+    --ok-bg: rgba(232, 245, 236, 0.9);
     --ok-text: #1f7a45;
-    --warn-bg: #fff4de;
+    --warn-bg: rgba(255, 244, 222, 0.9);
     --warn-text: #9a5b00;
-    --danger-bg: #fdecee;
+    --danger-bg: rgba(253, 236, 238, 0.9);
     --danger-text: #b42334;
-    --progress-bg: #e6ebf2;
-    --active-bg: #fbfdff;
+    --progress-bg: rgba(230, 235, 242, 0.9);
+    --active-bg: rgba(251, 253, 255, 0.92);
     --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.04);
     --radius: 10px;
 }
@@ -30,8 +30,8 @@
 [data-theme="dark"] {
     color-scheme: dark;
     --bg: #161b24;
-    --surface: #1e2632;
-    --surface-alt: #243041;
+    --surface: rgba(30, 38, 50, 0.88);
+    --surface-alt: rgba(36, 48, 65, 0.86);
     --border: #334155;
     --border-strong: #475569;
     --text: #e5edf5;
@@ -39,20 +39,24 @@
     --text-light: #93a4b8;
     --accent: #5b93ff;
     --accent-hover: #7aa7ff;
-    --accent-soft: #263a59;
+    --accent-soft: rgba(38, 58, 89, 0.9);
     --danger: #ff6b7a;
-    --danger-soft: #3a2329;
+    --danger-soft: rgba(58, 35, 41, 0.9);
     --ok: #4cc38a;
     --warn: #f0b44c;
-    --ok-bg: #1f3a2d;
+    --ok-bg: rgba(31, 58, 45, 0.9);
     --ok-text: #7ddca8;
-    --warn-bg: #3b311f;
+    --warn-bg: rgba(59, 49, 31, 0.9);
     --warn-text: #ffd27a;
-    --danger-bg: #3b2328;
+    --danger-bg: rgba(59, 35, 40, 0.9);
     --danger-text: #ff9aa5;
-    --progress-bg: #36465c;
-    --active-bg: #24364f;
+    --progress-bg: rgba(54, 70, 92, 0.9);
+    --active-bg: rgba(36, 54, 79, 0.92);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] body::before {
+    background: rgba(22, 27, 36, 0.55);
 }
 
 * {
@@ -63,10 +67,26 @@
 
 body {
     min-height: 100vh;
-    background: var(--bg);
+    background: url("../img/background.jpg") center / cover fixed no-repeat;
     color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.45;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(243, 245, 249, 0.45);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page,
+.theme-toggle {
+    position: relative;
+    z-index: 1;
 }
 
 button,
@@ -88,8 +108,12 @@ input:focus-visible {
 
 .page-header {
     margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(4px);
 }
 
 .page-header__eyebrow {
@@ -153,6 +177,7 @@ input:focus-visible {
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
+    backdrop-filter: blur(4px);
 }
 
 .section__head {
@@ -475,12 +500,27 @@ input:focus-visible {
 .page-footer {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 28px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(4px);
     color: var(--text-light);
     font-size: 0.88rem;
+}
+
+.page-footer a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.page-footer a:hover {
+    color: var(--text);
 }
 
 /* Dialog */
@@ -495,6 +535,7 @@ input:focus-visible {
     color: var(--text);
     box-shadow: 0 20px 48px rgba(16, 24, 40, 0.18);
     overflow: auto;
+    backdrop-filter: blur(4px);
 }
 
 .modal::backdrop {
@@ -580,7 +621,9 @@ input:focus-visible {
         padding: 20px 0 28px;
     }
 
-    .section {
+    .page-header,
+    .section,
+    .page-footer {
         padding: 16px;
     }
 
