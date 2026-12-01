@@ -42,9 +42,9 @@ function starterCars() {
 
     return [new Car({
         id: '1',
-        govId: 'A816OK 161',
+        govId: 'A777AA 777',
         brand: 'Renault',
-        model: 'Sandero Stepway I',
+        model: 'Logan',
         name: 'Ласточка',
         mileage: 124500,
         parts: [
