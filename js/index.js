@@ -57,19 +57,8 @@ const STATUS_LABELS = {
 const TOAST_DURATION = 10000;
 const ONBOARDING_KEY = 'time-for-change:onboarding-seen';
 
-const STARTER_PART_NAMES = ['Масло двигателя', 'Масляный фильтр', 'Воздушный фильтр', 'Тормозные колодки'];
-
-function isStarterCar(car) {
-    return car.govId === 'А777АА 777'
-        && car.brand === 'Renault'
-        && car.model === 'Logan'
-        && car.name === 'Личный автомобиль'
-        && car.parts.length === STARTER_PART_NAMES.length
-        && car.parts.every((part, index) => part.name === STARTER_PART_NAMES[index]);
-}
-
 const storedCars = loadCars();
-let cars = (storedCars ?? []).filter((car) => !isStarterCar(car));
+let cars = storedCars ?? [];
 let selectedId = cars[0]?.id ?? null;
 
 let partPresets = [];
@@ -691,7 +680,6 @@ function init() {
         ? storedTheme
         : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     applyTheme(preferredTheme);
-    if (!storedCars || cars.length !== storedCars.length) saveCars(cars);
     populatePartPresets();
     populateBrands();
     render();
