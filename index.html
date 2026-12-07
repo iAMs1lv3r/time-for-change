@@ -3,14 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Учет обслуживания</title>
+    <meta name="description" content="Дневник обслуживания автомобилей: пробег, сроки замены деталей и история для каждого автомобиля.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Учет обслуживания автомобилей">
+    <meta property="og:description" content="Следите за пробегом и вовремя меняйте детали — данные хранятся в вашем браузере.">
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+    <title>Учет обслуживания автомобилей</title>
     <link rel="stylesheet" href="./styles/main.css">
     <script type="module" src="./js/index.js"></script>
 </head>
 <body>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">
-        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
-    </button>
+    <noscript>
+        <p class="noscript-note">Для работы приложения нужен JavaScript. Включите его в настройках браузера.</p>
+    </noscript>
 
     <div class="page">
         <header class="page-header">
@@ -19,6 +24,9 @@
                 <h1 class="page-title">Учет обслуживания автомобилей</h1>
                 <p class="page-header__subtitle">Контроль пробега и сроков замены деталей</p>
             </div>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">
+                <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+            </button>
         </header>
 
         <main class="main-container">
@@ -35,6 +43,7 @@
                 <div class="section__head">
                     <h2 class="section__title" id="parts-title">Запчасти</h2>
                 </div>
+                <p class="section__notice" id="parts-notice" role="alert" hidden>Сначала добавьте автомобиль.</p>
                 <div class="parts-grid" id="parts-grid">
                     <button class="part-add-btn" id="part-add-btn" type="button">+ Добавить деталь</button>
                 </div>
@@ -52,17 +61,34 @@
                 <h2 class="modal__title" id="car-dialog-title">Добавление автомобиля</h2>
                 <form class="modal__form" id="car-form">
                     <div class="modal__fields">
-                        <label class="field">
+                        <label class="field field--check">
+                            <input type="checkbox" name="anonymous" id="car-anonymous">
+                            <span class="field__label">Анонимный автомобиль</span>
+                        </label>
+                        <label class="field" id="car-gov-id-field">
                             <span class="field__label">Гос. номер</span>
-                            <input class="field__input" name="govId" placeholder="А000АА 00">
+                            <input class="field__input" name="govId" id="car-gov-id" placeholder="А000АА 00">
                         </label>
                         <label class="field">
                             <span class="field__label">Марка</span>
-                            <input class="field__input" name="brand" placeholder="Renault">
+                            <select class="field__input" name="brand" id="car-brand">
+                                <option value="">Выберите марку</option>
+                                <option value="__other__">Другое</option>
+                            </select>
                         </label>
-                        <label class="field">
+                        <label class="field" id="car-brand-other-field" hidden>
+                            <span class="field__label">Своя марка</span>
+                            <input class="field__input" name="brandCustom" id="car-brand-custom" placeholder="Марка">
+                        </label>
+                        <label class="field" id="car-model-field">
                             <span class="field__label">Модель</span>
-                            <input class="field__input" name="model" placeholder="Logan" required>
+                            <select class="field__input" name="model" id="car-model" disabled>
+                                <option value="">Сначала выберите марку</option>
+                            </select>
+                        </label>
+                        <label class="field" id="car-model-other-field" hidden>
+                            <span class="field__label">Своя модель</span>
+                            <input class="field__input" name="modelCustom" id="car-model-custom" placeholder="Модель">
                         </label>
                         <label class="field">
                             <span class="field__label">Название</span>
@@ -73,6 +99,7 @@
                             <input class="field__input" name="mileage" type="number" min="0" step="1" value="0" required>
                         </label>
                     </div>
+                    <p class="modal__error" id="car-error" role="alert" hidden></p>
                     <div class="modal__actions">
                         <button class="btn btn--ghost" type="button" data-close>Отмена</button>
                         <button class="btn btn--primary" type="submit">Сохранить</button>
@@ -87,8 +114,15 @@
                 <form class="modal__form" id="part-form">
                     <div class="modal__fields">
                         <label class="field">
+                            <span class="field__label">Деталь</span>
+                            <select class="field__input" name="preset" id="part-preset">
+                                <option value="">Выберите деталь</option>
+                                <option value="__other__">Другое</option>
+                            </select>
+                        </label>
+                        <label class="field">
                             <span class="field__label">Название детали</span>
-                            <input class="field__input" name="name" placeholder="Масло двигателя" required>
+                            <input class="field__input" name="name" id="part-name" placeholder="Масло двигателя" required>
                         </label>
                         <label class="field">
                             <span class="field__label">Интервал по пробегу, км</span>
@@ -107,7 +141,7 @@
                             <input class="field__input" name="replacedAtDate" type="date" required>
                         </label>
                     </div>
-                    <p class="modal__error" id="part-error" role="alert" hidden>Укажите интервал по пробегу или по времени.</p>
+                    <p class="modal__error" id="part-error" role="alert" hidden></p>
                     <div class="modal__actions">
                         <button class="btn btn--ghost" type="button" data-close>Отмена</button>
                         <button class="btn btn--primary" type="submit">Сохранить</button>
@@ -115,6 +149,68 @@
                 </form>
             </div>
         </dialog>
+
+        <dialog class="modal modal--confirm" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+            <div class="modal__inner">
+                <h2 class="modal__title" id="confirm-dialog-title">Подтверждение</h2>
+                <p class="modal__text" id="confirm-dialog-message"></p>
+                <div class="modal__actions">
+                    <button class="btn btn--ghost" type="button" id="confirm-cancel">Отмена</button>
+                    <button class="btn btn--danger" type="button" id="confirm-ok">Удалить</button>
+                </div>
+            </div>
+        </dialog>
+
+        <dialog class="modal modal--onboarding" id="onboarding-dialog" aria-label="Знакомство с приложением">
+            <div class="modal__inner">
+                <p class="onboarding__progress" id="onboarding-progress" aria-live="polite">Шаг 1 из 3</p>
+
+                <div class="onboarding__step" data-onboarding-step="0">
+                    <p class="onboarding__eyebrow">Добро пожаловать</p>
+                    <h2 class="modal__title">Сервисный журнал</h2>
+                    <p class="modal__text">Этот дневник помогает вовремя замечать, какие детали автомобиля пора заменить, и не держать всё в голове.</p>
+                    <ul class="onboarding__list">
+                        <li>Следите за пробегом и оставшимся ресурсом деталей.</li>
+                        <li>Храните отдельную историю для каждого автомобиля.</li>
+                        <li>Все данные остаются в вашем браузере.</li>
+                    </ul>
+                    <div class="modal__actions">
+                        <button class="btn btn--primary" type="button" data-onboarding-next>Далее</button>
+                    </div>
+                </div>
+
+                <div class="onboarding__step" data-onboarding-step="1" hidden>
+                    <p class="onboarding__eyebrow">Инструкция</p>
+                    <h2 class="modal__title">Как пользоваться</h2>
+                    <ol class="onboarding__list onboarding__list--numbered">
+                        <li>Добавьте автомобиль: выберите марку и модель из списка или укажите свои. Для машины без госномера поставьте галочку «Анонимный автомобиль».</li>
+                        <li>Укажите текущий пробег — от него будет считаться остаток до следующей замены.</li>
+                        <li>Добавьте деталь. При выборе из списка интервалы по пробегу и времени подставятся автоматически, но их можно изменить.</li>
+                        <li>Отмечайте замену одной кнопкой. Если нажали случайно, отмените действие в уведомлении внизу экрана в течение 10 секунд.</li>
+                    </ol>
+                    <div class="modal__actions">
+                        <button class="btn btn--ghost" type="button" data-onboarding-prev>Назад</button>
+                        <button class="btn btn--primary" type="button" data-onboarding-next>Далее</button>
+                    </div>
+                </div>
+
+                <div class="onboarding__step" data-onboarding-step="2" hidden>
+                    <p class="onboarding__eyebrow">Всё готово</p>
+                    <h2 class="modal__title">Приятного пользования!</h2>
+                    <p class="modal__text">Теперь обслуживание автомобиля будет под контролем. Начните с добавления автомобиля — дальше интерфейс подскажет, что делать.</p>
+                    <div class="modal__actions">
+                        <button class="btn btn--ghost" type="button" data-onboarding-prev>Назад</button>
+                        <button class="btn btn--primary" type="button" data-onboarding-finish>Начать</button>
+                    </div>
+                </div>
+            </div>
+        </dialog>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <span class="toast__message" id="toast-message"></span>
+        <button class="toast__undo" id="toast-undo" type="button">Отменить</button>
+        <span class="toast__timer" id="toast-timer">10 с</span>
     </div>
 </body>
 </html>

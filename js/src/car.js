@@ -2,13 +2,14 @@ import Part from './part.js';
 import { createId } from './utils.js';
 
 export default class Car {
-    constructor({ id, govId, brand, model, name, mileage, parts = [] } = {}) {
+    constructor({ id, govId, brand, model, name, mileage, anonymous, parts = [] } = {}) {
         this.id = id ?? createId();
         this.govId = govId ?? '';
+        this.anonymous = Boolean(anonymous);
         this.brand = brand ?? '';
         this.model = model ?? '';
         this.name = name ?? '';
-        this.mileage = Number(mileage) || 0;
+        this.mileage = Math.max(0, Number(mileage) || 0);
         this.parts = parts.map((part) => new Part(part));
     }
 
@@ -25,6 +26,6 @@ export default class Car {
     }
 
     updateMileage(mileage) {
-        this.mileage = Number(mileage) || 0;
+        this.mileage = Math.max(0, Number(mileage) || 0);
     }
 }

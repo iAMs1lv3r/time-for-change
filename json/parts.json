@@ -1,0 +1,86 @@
+[
+  {
+    "id": "oil-and-oil-filter",
+    "name": "Масло и масляный фильтр",
+    "mileageLimit": 10000,
+    "timeLimit": 12
+  },
+  {
+    "id": "air-and-cabin-filters",
+    "name": "Воздушный и салонный фильтры",
+    "mileageLimit": 15000,
+    "timeLimit": 12
+  },
+  {
+    "id": "spark-plugs",
+    "name": "Свечи зажигания",
+    "mileageLimit": 30000,
+    "timeLimit": 36
+  },
+  {
+    "id": "fuel-filter",
+    "name": "Топливный фильтр",
+    "mileageLimit": 30000,
+    "timeLimit": 36
+  },
+  {
+    "id": "transmission-oil",
+    "name": "Масло в КПП, редукторах и раздатке",
+    "mileageLimit": 60000,
+    "timeLimit": 48
+  },
+  {
+    "id": "timing-belt",
+    "name": "Ремень ГРМ + ролики + помпа",
+    "mileageLimit": 60000,
+    "timeLimit": 60
+  },
+  {
+    "id": "drive-belts",
+    "name": "Приводные ремни навесного оборудования",
+    "mileageLimit": 60000,
+    "timeLimit": 48
+  },
+  {
+    "id": "brake-fluid",
+    "name": "Тормозная жидкость",
+    "mileageLimit": 0,
+    "timeLimit": 24
+  },
+  {
+    "id": "coolant",
+    "name": "Антифриз (охлаждающая жидкость)",
+    "mileageLimit": 0,
+    "timeLimit": 36
+  },
+  {
+    "id": "battery",
+    "name": "Аккумулятор (АКБ)",
+    "mileageLimit": 0,
+    "timeLimit": 36
+  },
+  {
+    "id": "front-brake-pads",
+    "name": "Передние тормозные колодки",
+    "mileageLimit": 30000,
+    "timeLimit": 0
+  },
+  {
+    "id": "rear-brake-pads",
+    "name": "Задние тормозные колодки",
+    "mileageLimit": 50000,
+    "timeLimit": 0
+  },
+  {
+    "id": "brake-discs",
+    "name": "Тормозные диски",
+    "mileageLimit": 70000,
+    "timeLimit": 0
+  },
+  {
+    "id": "stabilizer-links",
+    "name": "Стойки и втулки стабилизатора",
+    "mileageLimit": 30000,
+    "timeLimit": 0
+  }
+]

@@ -2,19 +2,26 @@ import { createId } from './utils.js';
 
 const MONTH_IN_MS = 30 * 24 * 60 * 60 * 1000;
 
+function toNonNegativeNumber(value) {
+    return Math.max(0, Number(value) || 0);
+}
+
 export default class Part {
     constructor({ id, name, mileageLimit, timeLimit, replacedAtMileage, replacedAtDate } = {}) {
         this.id = id ?? createId();
         this.name = name ?? 'Новая деталь';
-        this.mileageLimit = Number(mileageLimit) || 0;
-        this.timeLimit = Number(timeLimit) || 0;
-        this.replacedAtMileage = Number(replacedAtMileage) || 0;
+        this.mileageLimit = toNonNegativeNumber(mileageLimit);
+        this.timeLimit = toNonNegativeNumber(timeLimit);
+        this.replacedAtMileage = toNonNegativeNumber(replacedAtMileage);
         this.replacedAtDate = replacedAtDate || new Date().toISOString().slice(0, 10);
     }
 
     getStatus(carMileage) {
-        const usedKm = carMileage - this.replacedAtMileage;
-        const usedMonths = (Date.now() - new Date(this.replacedAtDate).getTime()) / MONTH_IN_MS;
+        const usedKm = Math.max(0, toNonNegativeNumber(carMileage) - this.replacedAtMileage);
+        const replacedAt = new Date(this.replacedAtDate).getTime();
+        const usedMonths = Number.isNaN(replacedAt)
+            ? 0
+            : Math.max(0, (Date.now() - replacedAt) / MONTH_IN_MS);
 
         let mileageLeft = null;
         let monthsLeft = null;
@@ -30,14 +37,14 @@ export default class Part {
             health = Math.min(health, (monthsLeft / this.timeLimit) * 100);
         }
 
-        health = Math.round(health);
+        health = Math.round(Math.max(0, Math.min(100, health)));
         const level = health >= 50 ? 'ok' : health >= 20 ? 'warn' : 'danger';
 
         return { health, level, mileageLeft, monthsLeft };
     }
 
     replace(carMileage) {
-        this.replacedAtMileage = Number(carMileage) || 0;
+        this.replacedAtMileage = toNonNegativeNumber(carMileage);
         this.replacedAtDate = new Date().toISOString().slice(0, 10);
     }
 }
