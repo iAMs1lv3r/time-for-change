@@ -2,7 +2,7 @@
     color-scheme: light;
     --bg: #f3f5f9;
     --surface: rgba(255, 255, 255, 0.95);
-    --surface-modal rgba(255, 255, 255, 1)
+    --surface-modal: rgba(255, 255, 255, 1);
     --surface-alt: rgba(248, 250, 252, 0.93);
     --border: #dbe3ee;
     --border-strong: #c5d1e2;
