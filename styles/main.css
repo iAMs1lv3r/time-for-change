@@ -2,6 +2,7 @@
     color-scheme: light;
     --bg: #f3f5f9;
     --surface: rgba(255, 255, 255, 0.95);
+    --surface-modal rgba(255, 255, 255, 1)
     --surface-alt: rgba(248, 250, 252, 0.93);
     --border: #dbe3ee;
     --border-strong: #c5d1e2;
@@ -31,6 +32,7 @@
     color-scheme: dark;
     --bg: #161b24;
     --surface: rgba(30, 38, 50, 0.94);
+    --surface-modal: rgba(30, 38, 50, 1);
     --surface-alt: rgba(36, 48, 65, 0.92);
     --border: #334155;
     --border-strong: #475569;
@@ -594,7 +596,7 @@ select.field__input {
     margin: auto;
     border: 1px solid var(--border);
     border-radius: 12px;
-    background: var(--surface);
+    background: var(--surface-modal);
     color: var(--text);
     box-shadow: 0 20px 48px rgba(16, 24, 40, 0.18);
     overflow: auto;
